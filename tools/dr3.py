@@ -189,6 +189,8 @@ def bootstrap(_):
         if not (UPSTREAM / 'dm/host/lan_native.h').exists():   # 落地校验（677a621 先例）
             sys.exit('[x] 补丁应用后 dm/host/lan_native.h 仍缺失：apply 全路径失效')
     copy_native()
+    run([sys.executable, ROOT / 'tools/install_touch_bridge.py'],
+        WORK / 'logs/install-touch-bridge.log')
     game = UPSTREAM / 'dm/games' / TITLE
     game.mkdir(exist_ok=True)
     shutil.copyfile(ROOT / 'config' / TITLE / 'game.tsv', game / 'game.tsv')

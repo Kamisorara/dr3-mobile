@@ -34,6 +34,9 @@ targets:
         type: folder
         buildPhase: resources
       - path: Gen/src
+      - path: ../../third_party/nxnative/dm/ios/Sources/dm_touch_game_bridge.c
+      - path: ../../third_party/nxnative/dm/ios/Sources/dm_touch_game_identity.c
+      - path: ../../third_party/nxnative/dm/ios/Sources/dm_touch_game_state.c
       - path: Gen/main/main.c
         compilerFlags: "-Dmain=dm_main"
     info:

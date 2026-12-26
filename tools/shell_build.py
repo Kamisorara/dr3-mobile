@@ -52,6 +52,7 @@ def precheck():
     if subprocess.run(['git', '-C', str(UPSTREAM), 'apply', '--reverse', '--check', str(ROOT / 'patches/nxnative.patch')],
                       capture_output=True).returncode != 0:
         die('patches/nxnative.patch not applied to third_party/nxnative; run: python3 tools/dr3.py bootstrap')
+    run([sys.executable, ROOT / 'tools/install_touch_bridge.py'])
     for tool in ('xcodegen', 'xcodebuild', 'otool'):
         if not shutil.which(tool):
             die(f'{tool} not on PATH')

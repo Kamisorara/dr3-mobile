@@ -5,7 +5,7 @@ name: Shell build
 on:
   workflow_dispatch:
   push:
-    branches: [shell-build]
+    branches: [shell-build, feature/ios-touch-ui]
     tags: ['shell-v*']
 permissions:
   contents: read

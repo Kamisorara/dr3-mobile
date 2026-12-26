@@ -9,12 +9,14 @@
 #include "hle.h"
 #include "dm.h"
 #include "lan_native.h"
+#include "../../third_party/nxnative/dm/ios/Sources/dm_touch_game_state.h"
 
 UIView *dm_gamepad_view(CGRect frame);
 void dm_gamepad_reset(void);
 void dm_gamepad_set_active(int active);
 void front_ios_boot(void);
 int front_ios_boot_ok(void);
+void front_touch_binding_boot(void);
 
 static CAMetalLayer *g_layer;
 static int g_wide,g_metalfx,g_fill,g_aspect;
@@ -118,7 +120,17 @@ uint64_t front_game_res(int docked) {
     }
     return g_wide?(720ull<<32|1568):docked?(900ull<<32|1600):(720ull<<32|1280);
 }
-void front_run(void (*guest)(void)) { guest(); }   // Already on main.m's big-stack thread
+void front_run(void (*guest)(void)) {
+    front_touch_binding_boot();
+    guest();
+}   // Already on main.m's big-stack thread
+
+void front_touch_binding_boot(void) {
+    dm_touch_game_live_check(0);
+    if (!dm_touch_game_attach()) LOG("【红】技能绑定读取没挂上：产物缺少 OBS_BINDING_GETTER(6) 或 main 模块不符");
+    extern void dm_binding_obs_attach_report(void);
+    dm_binding_obs_attach_report();
+}
 
 // Software keyboard: show a UIAlertController on the main thread, the calling thread waits for the result
 int front_text_input(const char *title, const char *sub, const char *guide, const char *initial, int max_chars, char *out, int out_cap) {
